@@ -20,7 +20,7 @@ Here's a sketch.
     void writeWalker(SerializationFunction serialize_f, WFEs... walker_elements)
     {
       serialize_f(segments_);
-      marshallWalker(walker_elements...);
+      writeWalker(walker_elements...);
     }
 
     void readWalker()
@@ -31,7 +31,7 @@ Here's a sketch.
     template<class SF, class ...WFEs>
     void readWalker(SerializationFunction deserialize_f, WFEs... walker_elements)
     {
-      marshallWalker(walker_elements...);
+      readWalker(walker_elements...);
       deserialize_f(segments_);
     }
 
