@@ -3,8 +3,10 @@ In cases where we are considering concurrent execution
 There is a calling scope with:
 * Resources
 * Work
+
+
 and 
-* Concurrency resources: Threads, Streamsm, Tasks something that begins a "desynchronized" scope
+* Concurrency resources: Threads, Streams, Tasks something that begins a "desynchronized" scope
 
 The biggest difference between a concurrent scope and a regular call scope is this "desynchronization"
 
@@ -46,3 +48,16 @@ Frequently other than the concurrency resources we use, there is usually one lim
 The flex function scope is less of a problem it clearly works in sets of 20 computations. (in this case)
 
 Generally having a clear handle on all these counts is pretty important and perhaps one "size" isn't that important to nail down.
+
+## Definitions:
+
+**Up and Down**, as in the lldb debugger you calling frame is up the call made is down. I consider trying to use enclosing, parent, etc. don't think its worth it.
+
+**Scope**, The arena of the considered point of execution. What can be called or accessed. Ideally includes only what is needed to accomplish the operations in the scope.
+
+
+**Level**, How many scopes are above you.  Often we only consider levels with important concurrency opportunity. Considered this way.
+* Level 0 is the application.
+* Level 1 is the driver.
+* Level 2 is the Crowd level. (or whatever you call your hopefully longer lived desynchronized Concurrency Scope class)
+* Level 3 is the Trial Wave Function flex level 
