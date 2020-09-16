@@ -1,0 +1,48 @@
+In cases where we are considering concurrent execution
+
+There is a calling scope with:
+* Resources
+* Work
+and 
+* Concurrency resources: Threads, Streamsm, Tasks something that begins a "desynchronized" scope
+
+The biggest difference between a concurrent scope and a regular call scope is this "desynchronization"
+
+Any scope where we have resources and work that can be divided and operated on independently can potentially be made concurrent.
+
+But there are many costs to starting and ending desychronized scopes. Especially when understandable code, maintenance, race conditions, and other bugs are factored in. In fact in order to use concurrency to its fullest we don't want to be limited to such simply nested examples and any extended concurrent scope should be formalized enough that its clear what is and isn't in bounds.
+ 
+The limits to parallelism are determined by a large number of details but there are usually some obvious counts of important resources or work/data.  We've had some issues coming up with non confusing ways to name and talk about these counts.
+
+## Example of Cost function evaluation in Optimizer Driver.
+
+### At the Driver Scope (1 of these Scopes per MPI rank):
+Resources:
+100 walkers 
+5 CPU threads
+Data/work:
+800 samples
+
+the driver opens 5 Crowd Scopes they run concurrently because each is opened with a thread.
+
+### At the Crowd Scope 
+Which consumes a thread resource and a formal threadsafe scope 
+resources:
+20 Walkers 
+Data/Work:
+160 samples
+
+Since the crowd scope doesn't have threads it doesn't open any concurrent scopes
+
+### At the flex_function Scope: which requires balanced resource and work to call.
+resources:
+20 walkers
+1 GPU stream
+Work:
+20 samples
+
+Frequently other than the concurrency resources we use, there is usually one limited resource that determines the degree of concurrency. It tempting to call that the "batch_size" but its a bit problematic. In the example above the batch size of the crowd could be 20 walkers or it could be 160 samples.  The important one is the number of walkers since that is potentially memory limited.
+
+The flex function scope is less of a problem it clearly works in sets of 20 computations. (in this case)
+
+Generally having a clear handle on all these counts is pretty important and perhaps one "size" isn't that important to nail down.
