@@ -55,9 +55,12 @@ Generally having a clear handle on all these counts is pretty important and perh
 
 **Scope**, The arena of the considered point of execution. What can be called or accessed. Ideally includes only what is needed to accomplish the operations in the scope.
 
-
 **Level**, How many scopes are above you.  Often we only consider levels with important concurrency opportunity. Considered this way.
 * Level 0 is the application.
 * Level 1 is the driver.
 * Level 2 is the Crowd level. (or whatever you call your hopefully longer lived desynchronized Concurrency Scope class)
-* Level 3 is the Trial Wave Function flex level 
+* Level 3 is the Trial Wave Function flex_ level 
+* Level 4 is the mw_ level
+
+**Concurrency Context**, For a long lived concurrent section the best way to avoid issues is to not modify any memory not exclusively set aside for your thread. To enforce this and allow it to be easily reasoned on we make any concurrent section one or more pure functions where all arguments are const if they are not exclusive to the thread or only accessible to this concurrent scope for the lifetime of the concurrent section. In an application like QMCPACK this can be a pretty large pack of stuff so a dedicated data object is appropriate to pass this context. This first of these contexts in QMCPACK was the Crowd which contained an exclusive set of "fat" walker elements and an exclusive set of accumulators (contained in EstimatorManagerCrowd). Since the limiting resource in these walking concurrency sections was the walker...
+
