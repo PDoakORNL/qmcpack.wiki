@@ -64,3 +64,6 @@ Generally having a clear handle on all these counts is pretty important and perh
 
 **Concurrency Context**, For a long lived concurrent section the best way to avoid issues is to not modify any memory not exclusively set aside for your thread. To enforce this and allow it to be easily reasoned on we make any concurrent section one or more pure functions where all arguments are const if they are not exclusive to the thread or only accessible to this concurrent scope for the lifetime of the concurrent section. In an application like QMCPACK this can be a pretty large pack of stuff so a dedicated data object is appropriate to pass this context. This first of these contexts in QMCPACK was the Crowd which contained an exclusive set of "fat" walker elements and an exclusive set of accumulators (contained in EstimatorManagerCrowd). Since the limiting resource in these walking concurrency sections was the walker...
 
+**Resource**, something used to accomplish an operation, ideally stateless but the important characteristic is they are instrumental and you can only have so many.
+
+**Work**, what the resources are going to operate on, unique per some turn of a lower scopes crank. This might be a bad category. If you want to get strict it is stored in memory resource and likely needs a resource to hold its output as well.
