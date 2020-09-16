@@ -1,3 +1,5 @@
+I'd like this to be abstract from any particular tasking, threading, or parallelization scheme.
+
 In cases where we are considering concurrent execution
 
 There is a calling scope with:
@@ -67,3 +69,10 @@ Generally having a clear handle on all these counts is pretty important and perh
 **Resource**, something used to accomplish an operation, ideally stateless but the important characteristic is they are instrumental and you can only have so many.
 
 **Work**, what the resources are going to operate on, unique per some turn of a lower scopes crank. This might be a bad category. If you want to get strict it is stored in memory resource and likely needs a resource to hold its output as well.
+
+### Final note
+This doesn't need to be at all universal.  We have very specific forms of concurrency that are useful for QMCPACK. But could hopefully not confuse each other as much. 
+
+I'm primarily interested here in the long lived concurrent sections which run above numerous calls to block and grid concurrency on accelerators and short lived parallelism or tasking on the CPU. These thoughts here sould also be appropriate for the short lived parallelism on the CPU although the amount of structure needed should be less.
+
+We could use some better terminology for the GPU "concurrency" but much of GPU terminology about the "parallelism" is really about vectorization and is pretty specific to architecture.
