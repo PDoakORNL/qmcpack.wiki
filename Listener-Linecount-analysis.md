@@ -28,10 +28,19 @@ The Listener implementations are dependent on Listener.hpp which has 26 non comm
 The TraceManager implementations are dependent on TraceManager.hpp with 1855.
 
 Listener Tests:
-test_QMCHamiltonian.cpp: 197
-test_bare_kinetic.cpp: 112
-test_coulomb_pbcAA.cpp: 116
-test_coulomb_pbcAB.cpp: 149
-test_Listener.cpp: 50
+| File | new test lines |
+| :--- |    --:|
+| test_QMCHamiltonian.cpp | 197 |
+| test_bare_kinetic.cpp | 112 |
+| test_coulomb_pbcAA.cpp | 116 |
+| test_coulomb_pbcAB.cpp | 149 |
+| test_Listener.cpp  |50  |
 
-It will be interesting to see what the values in the ported Estimators Look like.
+TM Tests:
+| File | new test lines |
+| :--- |    --:|
+| test_trace_manager.cpp | 116 |
+
+If there are tests trace implementation in the operators of of the large init_traces method in QMCHamiltonian I'm not sure where they are. Code is pre unit testing I assume.
+
+It will be interesting to see what the values in the ported Estimators look like does bulk end up there?
