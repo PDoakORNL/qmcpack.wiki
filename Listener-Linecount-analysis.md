@@ -28,6 +28,8 @@ The TraceManager implementation looks to be able to do much more but only in the
 The Listener implementations are dependent on Listener.hpp which has 26 non comment non blank lines
 The TraceManager implementations are dependent on TraceManager.hpp with 1855.
 
+The discrepancy for `NonLocalECPotential.cpp` is due to the single walker per particle implementation being the default code path (not true in other Operators) so the new multi-walker per particle implementation added is not offset by the single walker per particle implementation being attributed to the `TraceManager` implementation.
+
 Listener Tests:
 | File | new test lines |
 | :--- |    --:|
